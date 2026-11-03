@@ -32,13 +32,12 @@ async function getUserData(req, res) {
 
     try {
 
-
         const {
             password,
             resetPasswordToken,
             resetPasswordExpire,
             ...safeUser
-        } = userData;
+        } = user;
 
 
         // Send successful response with safe user data

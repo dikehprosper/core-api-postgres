@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "dev": "nodemon server.js | npx pino-pretty --colorize --messageKey=message",
     "start": "node server.js"
   },
@@ -20,6 +20,7 @@
     "crypto": "^1.0.1",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.3",
     "express-slow-down": "^3.1.0",
     "google-auth-library": "^10.6.2",
     "helmet": "^8.1.0",

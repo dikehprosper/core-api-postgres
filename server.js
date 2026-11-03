@@ -57,6 +57,10 @@ const startServer = async () => {
         process.exit(1);
     }
 };
-startServer();
 
 module.exports = app;
+module.exports.startServer = startServer;
+
+if (require.main === module) {
+    startServer();
+}
