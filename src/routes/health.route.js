@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
 
         res.status(200).json({
             message: "This app API is currently running",
-            baseUrl: "YOUR_APP_LIVE_URL",
+            baseUrl: "https://core-api-postgres.vercel.app/",
             database: "PostgreSQL",
             status: "live"
         });
