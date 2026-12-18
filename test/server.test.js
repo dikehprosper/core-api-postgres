@@ -27,7 +27,7 @@ test("server starts after PostgreSQL connects and routes unknown requests to 404
   t.mock.method(console, "error", () => {});
   t.mock.method(process, "exit", () => {});
 
-  await app.startServer();
+  await startServer();
   assert.equal(connectDatabase.mock.callCount(), 1);
   assert.equal(listen.mock.callCount(), 1);
   assert.equal(listen.mock.calls[0].arguments[0], "0");
@@ -42,6 +42,6 @@ test("server starts after PostgreSQL connects and routes unknown requests to 404
   });
 
   connectionError = new Error("database offline");
-  await app.startServer();
+  await startServer();
   assert.equal(process.exit.mock.callCount(), 1);
 });

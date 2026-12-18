@@ -260,6 +260,7 @@ test("email verification returns a server error when repository access fails", a
 });
 
 test("Google verification rejects missing ID tokens and empty payloads", async (t) => {
+  setEnv(t, { GOOGLE_CLIENT_ID: "google-client-id", GOOGLE_CLIENT_SECRET: "google-secret" });
   let tokens = {};
   let payload = null;
   t.mock.method(OAuth2Client.prototype, "getToken", async () => ({ tokens }));
@@ -276,7 +277,18 @@ test("Google verification rejects missing ID tokens and empty payloads", async (
   assert.equal(res.body.message, "Invalid Google token payload");
 });
 
+test("Google verification reports missing OAuth credentials", async (t) => {
+  setEnv(t, { GOOGLE_CLIENT_ID: "", GOOGLE_CLIENT_SECRET: "" });
+  const res = createResponse();
+
+  await verification.verifyGoogleAuthCode(request({ googleAuthcode: "code" }), res, () => assert.fail());
+
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.message, "Google authentication is not configured");
+});
+
 test("Google verification replaces the request body and handles client errors", async (t) => {
+  setEnv(t, { GOOGLE_CLIENT_ID: "google-client-id", GOOGLE_CLIENT_SECRET: "google-secret" });
   const payload = { email: "user@example.com", sub: "google-id" };
   let shouldFail = false;
   t.mock.method(OAuth2Client.prototype, "getToken", async () => {
